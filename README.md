@@ -16,6 +16,15 @@ Proyek UAS Kecerdasan Buatan, Universitas Pamulang, Fakultas Ilmu Komputer (Kate
 - Jejak inferensi: daftar aturan aktif beserta urutannya.
 - Tombol "Isi ulang" untuk menguji skenario lain.
 
+## Dependensi
+
+| Komponen | Keterangan |
+|---|---|
+| Browser | Chrome, Edge, Firefox, atau Safari versi terbaru (mendukung JavaScript ES6 dan CSS variables) |
+| Library atau framework | Tidak ada. HTML, CSS, dan JavaScript murni |
+| Google Fonts (Barlow dan Barlow Condensed) | Opsional. Dimuat lewat internet; tanpa internet aplikasi memakai font bawaan |
+| Server, database, atau API | Tidak diperlukan. Seluruh proses berjalan di browser |
+
 ## Cara menjalankan
 
 Tidak perlu instalasi atau dependensi.
@@ -56,11 +65,17 @@ Atau buka langsung versi online pada tautan di atas. Font Barlow dimuat dari Goo
 
 Penjelasan lengkap tiap aturan ada di laporan akhir (Bab III).
 
-## Contoh masukan
+## Contoh masukan dan hasil
 
-Pria, 22 tahun, 170 cm, 62 kg; tujuan menambah massa otot; pemula; 4 hari per minggu; gym lengkap; aktivitas cukup aktif; tidur 7 jam; tanpa cedera.
+| No | Masukan | Hasil |
+|---|---|---|
+| 1 | Pria, 22 th, 170 cm, 62 kg; bulking; pemula; 4 hari; gym; cukup aktif; tidur 7 jam; tanpa cedera | 2.386 kkal, Upper/Lower |
+| 2 | Wanita, 25 th, 160 cm, 70 kg; cutting; menengah; 3 hari; dumbbell; duduk; tidur 6 jam; tanpa cedera | 1.442 kkal, Full Body |
+| 3 | Pria, 20 th, 178 cm, 52 kg; cutting; pemula; 6 hari; tanpa alat; cukup aktif; tidur 8 jam; tanpa cedera | Tujuan diganti recomp, 2.114 kkal, Upper/Lower 4 hari |
+| 4 | Pria, 45 th, 175 cm, 98 kg; bulking; mahir; 5 hari; gym; duduk; tidur 6,5 jam; cedera lutut | Tujuan diganti recomp, 2.225 kkal, Upper/Lower + PPL |
+| 5 | Wanita, 30 th, 165 cm, 58 kg; recomp; menengah; 5 hari; dumbbell; sangat aktif; tidur 7,5 jam; cedera bahu | 2.015 kkal, Upper/Lower + PPL |
 
-Hasil: BMI 21,5 (normal), kalori 2.386 kkal, protein 112 g, karbohidrat 336 g, lemak 66 g, split Upper/Lower.
+Basis pengetahuan (17 aturan IF-THEN, bank latihan, dan tabel pengganti gerakan cedera) ada di bagian `<script>` pada `index.html`. Skenario lengkap dengan hasil uji ada di laporan (Bab IV).
 
 ## Struktur berkas
 
