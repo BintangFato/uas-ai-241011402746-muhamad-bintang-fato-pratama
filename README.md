@@ -6,7 +6,7 @@ Proyek UAS Kecerdasan Buatan, Universitas Pamulang, Fakultas Ilmu Komputer (Kate
 
 - Penulis: Muhamad Bintang Fato Pratama (NIM 241011402746), Teknik Informatika
 - Dosen pengampu: Hardiansyah, S.Kom., M.M., M.Kom.
-- Aplikasi: https://bintangfato.github.io/-OtotPakar/
+- Aplikasi: [https://bintangfato.github.io/-OtotPakar/](https://bintangfato.github.io/uas-ai-241011402746-muhamad-bintang-fato-pratama/)
 
 ## Fitur
 
