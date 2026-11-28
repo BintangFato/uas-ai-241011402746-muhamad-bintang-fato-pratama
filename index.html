@@ -6,73 +6,119 @@
 <title>OtotPakar — Program massa otot untukmu</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f4;--surface:#fff;--ink:#101418;--mute:#566069;--line:#cfd6dc;--acc:#2347f5;--acc-ink:#fff;--warn:#b4350a;--warn-bg:#fdeee7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1316;--surface:#171c21;--ink:#e8ecef;--mute:#9aa5ad;--line:#2b333a;--acc:#6f8bff;--acc-ink:#0f1316;--warn:#ff9a73;--warn-bg:#2a1a13;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1316;--surface:#171c21;--ink:#e8ecef;--mute:#9aa5ad;--line:#2b333a;--acc:#6f8bff;--acc-ink:#0f1316;--warn:#ff9a73;--warn-bg:#2a1a13;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#0e1b2c;--mute:#5a6676;--line:#d5dce5;--acc:#f0a000;--acc-ink:#0e1b2c;--warn:#b4350a;--warn-bg:#fdeee7;--navy:#0e1b2c;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a111c;--surface:#121c2d;--ink:#e9eef5;--mute:#9aa8b8;--line:#25324a;--warn:#ff9a73;--warn-bg:#2a1a13;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a111c;--surface:#121c2d;--ink:#e9eef5;--mute:#9aa8b8;--line:#25324a;--warn:#ff9a73;--warn-bg:#2a1a13;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:920px;margin:0 auto;padding:28px 18px 56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,9vw,72px);font-weight:700;letter-spacing:-.01em;max-width:13ch}
-h2{font-size:30px;font-weight:700;margin-bottom:10px}
-h3{font-size:22px;font-weight:600}
-.lead{color:var(--mute);max-width:56ch;margin:14px 0 28px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #22344f}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font:700 24px "Barlow Condensed",sans-serif;color:#fff;text-decoration:none}
+nav a:not(.logo){color:#b9c6d8;text-decoration:none;margin-left:20px;font-weight:500}
+nav a:hover{color:#fff}
+.hero{background:radial-gradient(900px 400px at 85% 0,#1d3a63 0,transparent 70%),var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,80px);font-weight:700;max-width:11ch}
+.hero p{color:#b9c6d8;max-width:46ch;margin:16px 0 26px;font-size:18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{border:1px solid #2a4163;border-radius:99px;padding:5px 14px;font-size:14px;color:#d3deec}
+.bar{display:flex;align-items:center;justify-content:center;gap:5px}
+.bar i{display:block;background:#2b4a77;border-radius:4px;border:2px solid #4a6c9f}
+.bar i.l{width:20px;height:170px;background:var(--acc);border-color:#ffcb4d}
+.bar i.m{width:16px;height:130px}.bar i.s{width:12px;height:90px}
+.bar b{display:block;width:150px;height:12px;background:linear-gradient(#cfd8e3,#7f8ea3);border-radius:6px}
+.btn,button{font:600 16px Barlow,sans-serif;padding:13px 26px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn,button.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover,button.primary:hover{filter:brightness(1.08)}
+section.blk{padding:56px 0 8px}
+h2{font-size:38px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:600 22px "Barlow Condensed",sans-serif;padding:0;margin-bottom:12px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 label{display:block;font-weight:600;font-size:14px}
 label small{display:block;font-weight:400;color:var(--mute)}
-input,select{width:100%;margin-top:6px;padding:10px 11px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-button{font:600 16px Barlow,sans-serif;padding:12px 22px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-#err{color:var(--warn);margin-top:12px;font-weight:600}
-#out{margin-top:36px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 26px}
-.stat{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
-.stat b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
-.stat span{color:var(--mute);font-size:14px}
-.day{margin-bottom:14px}
-.day ul{margin:8px 0 0;padding-left:20px}
-.day li{margin:3px 0}
-.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:8px 0;font-weight:500}
-.tips li{margin:6px 0}
-details{margin-top:26px}
-summary{cursor:pointer;font-weight:600}
-ol.trace{padding-left:22px;color:var(--mute);font-size:14px}
-ol.trace b{color:var(--ink)}
-footer{margin-top:40px;color:var(--mute);font-size:13px}
-@media (prefers-reduced-motion:no-preference){#out{animation:in .35s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+input,select{width:100%;margin-top:6px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+#err{color:var(--warn);font-weight:600;min-height:1.4em;margin:0 0 8px}
+#out{padding-top:48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 30px}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:16px}
+.stat b{display:block;font:700 42px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.stat span{color:#b9c6d8;font-size:14px}
+.day h3{margin-bottom:4px}.day ul{margin:8px 0 0;padding-left:20px}.day li{margin:4px 0}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:11px 15px;margin:8px 0;font-weight:500}
+.tips li{margin:7px 0}
+details{margin-top:26px}summary{cursor:pointer;font-weight:600}
+ol.trace{padding-left:22px;color:var(--mute);font-size:14px}ol.trace b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.step b.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 18px "Barlow Condensed",sans-serif;margin-bottom:10px}
+.step h3{margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:15px}
+.rule{border-left:4px solid var(--acc);background:var(--surface);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:18px}
+.rule code{font:500 14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.refs{color:var(--mute);font-size:15px;padding-left:20px}
+footer{margin-top:56px;background:var(--navy);color:#9fb0c6;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px}
+@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}.bar{order:-1;transform:scale(.7);margin:-20px 0}nav a:not(.logo){margin-left:12px}}
+@media (prefers-reduced-motion:no-preference){#out{animation:in .4s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
 </style>
 </head>
 <body>
-<main>
-<h1>Susun program massa ototmu.</h1>
-<p class="lead">Jawab pertanyaan di bawah. Sistem pakar mencocokkan datamu dengan aturan IF–THEN (forward chaining), lalu memberi target kalori, protein, dan jadwal latihan.</p>
+<nav><div class="wrap"><a class="logo" href="#awal">💪 OtotPakar</a><div><a href="#konsultasi">Konsultasi</a><a href="#cara">Cara kerja</a></div></div></nav>
+<header class="hero" id="awal"><div class="wrap">
+<div><h1>Bangun otot dengan rencana yang tepat.</h1>
+<p>Sistem pakar yang menghitung kebutuhan kalori dan protein, lalu menyusun jadwal latihan sesuai tujuan, alat, dan kondisi tubuhmu.</p>
+<a class="btn" href="#konsultasi">Mulai konsultasi</a>
+<div class="chips"><span>17 aturan IF–THEN</span><span>3 tujuan</span><span>5 pola split</span></div></div>
+<div class="bar" aria-hidden="true"><i class="s"></i><i class="m"></i><i class="l"></i><b></b><i class="l"></i><i class="m"></i><i class="s"></i></div>
+</div></header>
 
-<section class="panel" aria-labelledby="k">
-<h2 id="k">Konsultasi</h2>
-<div class="grid">
+<section class="blk" id="konsultasi"><div class="wrap">
+<h2>Konsultasi</h2><p class="sub">Isi sesuai kondisi sebenarnya agar rekomendasinya akurat.</p>
+<div class="panel">
+<fieldset><legend>Data tubuh</legend><div class="grid">
 <label>Jenis kelamin<select id="sex"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></label>
 <label>Usia (tahun)<input id="age" type="number" min="15" max="70" value="22"></label>
 <label>Tinggi (cm)<input id="h" type="number" min="130" max="220" value="170"></label>
 <label>Berat (kg)<input id="w" type="number" min="35" max="200" value="62"></label>
+</div></fieldset>
+<fieldset><legend>Tujuan dan latihan</legend><div class="grid">
 <label>Tujuan<select id="goal"><option value="bulk">Menambah massa otot</option><option value="cut">Mengurangi lemak</option><option value="recomp">Seimbang (recomp)</option></select></label>
 <label>Pengalaman latihan beban<select id="exp"><option value="p">Pemula (&lt; 6 bulan)</option><option value="m">Menengah (6 bln – 2 thn)</option><option value="a">Mahir (&gt; 2 thn)</option></select></label>
 <label>Hari latihan per minggu<select id="days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
 <label>Alat yang tersedia<select id="eq"><option value="gym">Gym lengkap</option><option value="home">Dumbbell / resistance band</option><option value="none">Tanpa alat</option></select></label>
+</div></fieldset>
+<fieldset><legend>Kondisi harian</legend><div class="grid">
 <label>Aktivitas harian<small>di luar latihan</small><select id="act"><option value="1.2">Duduk (kuliah / kerja kantor)</option><option value="1.375" selected>Cukup aktif</option><option value="1.55">Sangat aktif / fisik</option></select></label>
 <label>Rata-rata tidur<small>jam per malam</small><input id="sleep" type="number" min="3" max="12" step="0.5" value="7"></label>
 <label>Riwayat cedera<select id="inj"><option value="none">Tidak ada</option><option value="knee">Lutut</option><option value="back">Punggung bawah</option><option value="shoulder">Bahu</option></select></label>
-</div>
+</div></fieldset>
 <p id="err" role="alert"></p>
 <div class="actions"><button class="primary" id="go">Lihat rekomendasi</button><button id="reset">Isi ulang</button></div>
-</section>
-
+</div>
 <section id="out" hidden aria-live="polite"></section>
-<footer>Prototipe sistem pakar untuk edukasi, bukan pengganti ahli gizi atau dokter. Jika ada nyeri tajam, penyakit kronis, atau kehamilan, konsultasikan dulu ke tenaga kesehatan.</footer>
-</main>
+</div></section>
+
+<section class="blk" id="cara"><div class="wrap">
+<h2>Cara kerja sistem</h2><p class="sub">Datamu dicocokkan dengan aturan IF–THEN memakai forward chaining: dari fakta menuju kesimpulan.</p>
+<div class="steps">
+<div class="panel step"><b class="n">1</b><h3>Fakta</h3><p>Data yang kamu isi: tubuh, tujuan, alat, tidur, dan cedera.</p></div>
+<div class="panel step"><b class="n">2</b><h3>Aturan</h3><p>Mesin inferensi menjalankan aturan berulang. Hasil satu aturan jadi fakta baru untuk aturan berikutnya.</p></div>
+<div class="panel step"><b class="n">3</b><h3>Rekomendasi</h3><p>Setelah tidak ada aturan baru yang aktif, hasil ditampilkan lengkap dengan jejak aturannya.</p></div>
+</div>
+<div class="rule"><code>JIKA tujuan = cutting DAN BMI tergolong kurus<br>MAKA tujuan diganti menjadi recomp</code></div>
+<h3 style="margin:22px 0 8px">Referensi</h3>
+<ul class="refs">
+<li>Mifflin et al. (1990), rumus BMR Mifflin-St Jeor, American Journal of Clinical Nutrition.</li>
+<li>Morton et al. (2018), meta-analisis protein dan massa otot, British Journal of Sports Medicine.</li>
+<li>Schoenfeld et al. (2017), volume latihan mingguan dan hipertrofi, Journal of Sports Sciences.</li>
+</ul>
+</div></section>
+<footer><div class="wrap">💪 OtotPakar · Prototipe sistem pakar untuk tugas Kecerdasan Buatan. Bukan pengganti ahli gizi atau dokter; jika ada nyeri tajam, penyakit kronis, atau kehamilan, konsultasikan dulu ke tenaga kesehatan.</div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -194,7 +240,7 @@ function run(){
   <h2>Program: ${f.split}, ${f.daysFinal} hari/minggu</h2>
   <p>Volume target ${f.vol[0]}–${f.vol[1]} set keras per otot per minggu. Tiap gerakan: ${f.rep}.</p>
   <div class="grid">${dayHtml}</div>
-  <h2 style="margin-top:28px">Tips menjalankan</h2>
+  <h2 style="margin-top:30px">Tips menjalankan</h2>
   <ul class="tips">
    <li>Naikkan beban atau repetisi sedikit setiap minggu (progressive overload). Ini pemicu utama otot tumbuh.</li>
    <li>Timbang berat badan 2–3 kali seminggu. Idealnya naik sekitar ${f.goalFinal==="bulk"?"0,25–0,5 kg":"0–0,25 kg"} per minggu${f.goalFinal==="cut"?" (turun 0,25–0,5 kg per minggu)":""}; sesuaikan kalori ±100–150 kkal jika meleset 2–3 minggu berturut-turut.</li>
